@@ -90,7 +90,7 @@ perfetto:
     @echo "Starting Perfetto..."
     cat config.pbtx | adb shell perfetto -c - --txt -o /data/misc/perfetto-traces/trace.pftrace
     @timestamp=$(date -u +"%Y-%m-%d_%H%M%S"); \
-    adb pull /data/misc/perfetto-traces/trace.pftrace ./trace_$$timestamp.pftrace
+    adb pull /data/misc/perfetto-traces/trace.pftrace ./trace_$timestamp.pftrace
 
 # [script]
 date:
