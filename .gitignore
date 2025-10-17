@@ -1,3 +1,4 @@
+*.heapprofd
 *.iml
 .DS_Store
 .cxx
