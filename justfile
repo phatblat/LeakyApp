@@ -35,11 +35,16 @@ devices:
 	@echo "Connected devices:"
 	adb devices -l
 
-# Resets the adb services
-adb-reset:
-	@echo "Resetting device..."
-	adb kill-server
-	adb start-server
+# Starts the adb service
+adb-start:
+    adb start-server
+
+# Stops the adb service
+adb-stop:
+    adb kill-server
+
+# Restarts the adb service
+adb-reset: adb-stop adb-start
 
 # View logs for the app
 logs:
