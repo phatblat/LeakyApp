@@ -11,7 +11,7 @@ extern "C" {
     JNIEXPORT void JNICALL
     Java_com_example_leakyapp_MainActivity_leakNativeMemory(JNIEnv *env, jobject thiz) {
         // Allocate 10MB of native memory (this will leak)
-        allocation_size = 10 * 1024 * 1024; // 10MB
+        allocation_size = 100 * 1024 * 1024; // 100MB
 
         // Allocate and fill with data to make it actually use memory
         leaked_memory = (char*)malloc(allocation_size);
