@@ -19,12 +19,6 @@ run:
 	@echo "Running LeakyApp..."
 	adb shell am start -a android.intent.action.MAIN -n com.example.leakyapp/com.example.leakyapp.MainActivity
 
-# Build, install, and run the app
-install-and-run:
-	@echo "Building, installing, and running LeakyApp..."
-	./gradlew installDebug
-	adb shell am start -a android.intent.action.MAIN -n com.example.leakyapp/com.example.leakyapp.MainActivity
-
 # Clean build
 clean:
 	@echo "Cleaning LeakyApp..."
