@@ -11,8 +11,6 @@ import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
     companion object {
-        private val leakedBitmaps = mutableListOf<Bitmap>()
-
         // Load native library
         init {
             System.loadLibrary("leakyapp")
@@ -26,16 +24,12 @@ class MainActivity : AppCompatActivity() {
 
         // Trigger this multiple times to see leak grow
         findViewById<Button>(R.id.allocateButton).setOnClickListener {
-            // Create large bitmap and leak it (for comparison)
-            val bitmap = Bitmap.createBitmap(2000, 2000, Bitmap.Config.ARGB_8888)
-            leakedBitmaps.add(bitmap)
-
             // Also create native memory leak
             leakNativeMemory()
 
             Toast.makeText(
                             this,
-                            "Leaked ${leakedBitmaps.size} bitmaps and native memory",
+                            "Leaked native memory",
                             Toast.LENGTH_SHORT
                     )
                     .show()

@@ -1,8 +1,8 @@
-.cxx
+*.iml
 .DS_Store
+.cxx
 .externalNativeBuild
 .gradle
-*.iml
 .idea/
 build/
 captures/
