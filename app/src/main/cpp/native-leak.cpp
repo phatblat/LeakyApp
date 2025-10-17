@@ -1,6 +1,7 @@
 #include <jni.h>
 #include <cstdlib>
 #include <cstring>
+#include <android/trace.h>
 
 // Global pointer to leaked memory - this will cause native memory leak
 static char* leaked_memory = nullptr;
@@ -9,6 +10,8 @@ static size_t allocation_size = 0;
 extern "C" {
     JNIEXPORT void JNICALL
     Java_com_example_leakyapp_MainActivity_leakNativeMemory(JNIEnv *env, jobject thiz) {
+        ATrace_beginSection("Java_com_example_leakyapp_MainActivity_leakNativeMemory");
+
         // Allocate 10MB of native memory (this will leak)
         allocation_size = 10 * 1024 * 1024; // 10MB
 
@@ -22,8 +25,9 @@ extern "C" {
 
         // Note: We don't free this memory to create the leak
         // This simulates a native memory leak that will grow over time
+        ATrace_endSection();
     }
-    
+
     JNIEXPORT void JNICALL
     Java_com_example_leakyapp_MainActivity_clearNativeLeak(JNIEnv *env, jobject thiz) {
         // Free the leaked memory if it exists

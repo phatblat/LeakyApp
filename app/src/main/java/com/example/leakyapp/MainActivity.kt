@@ -1,7 +1,7 @@
 package com.example.leakyapp
 
-import android.graphics.Bitmap
 import android.os.Bundle
+import android.os.Trace
 import android.widget.Button
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -24,15 +24,20 @@ class MainActivity : AppCompatActivity() {
 
         // Trigger this multiple times to see leak grow
         findViewById<Button>(R.id.allocateButton).setOnClickListener {
-            // Also create native memory leak
-            leakNativeMemory()
+            Trace.beginSection("setOnClickListener")
+            try {
+                // Create native memory leak
+                leakNativeMemory()
 
-            Toast.makeText(
-                            this,
-                            "Leaked native memory",
-                            Toast.LENGTH_SHORT
+                Toast.makeText(
+                        this,
+                        "Leaked native memory",
+                        Toast.LENGTH_SHORT
                     )
                     .show()
+            } finally {
+                Trace.endSection()
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
