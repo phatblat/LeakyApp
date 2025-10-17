@@ -21,11 +21,11 @@ extern "C" {
             memset(leaked_memory, 0x42, allocation_size);
         }
 
-        // Add a 0.5 second delay before returning
+        // Add a 0.25 second delay before returning
         // This gives the system time to process the allocation
         struct timespec ts;
         ts.tv_sec = 0;
-        ts.tv_nsec = 500000000; // 500 milliseconds = 0.5 seconds
+        ts.tv_nsec = 250000000; // 250 milliseconds = 0.25 seconds
         nanosleep(&ts, NULL);
 
         // Note: We don't free this memory to create the leak
