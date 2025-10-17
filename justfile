@@ -44,9 +44,23 @@ adb-stop:
     adb kill-server
 
 # Restarts the adb service
-adb-reset: adb-stop adb-start
+adb-reset: adb-stop adb-start devices
 
 # View logs for the app
 logs:
 	@echo "Viewing app logs..."
 	adb logcat | grep -i "leakyapp"
+
+trace:
+	@echo "Tracing app..."
+	adb shell am start \
+	    -a android.intent.action.MAIN \
+		-n com.example.leakyapp/com.example.leakyapp.MainActivity \
+		-e android.intent.extra.TRACE_FILE /data/data/com.example.leakyapp/files/trace.txt
+
+profile:
+	@echo "Profiling app..."
+	adb shell am start \
+		-a android.intent.action.MAIN \
+		-n com.example.leakyapp/com.example.leakyapp.MainActivity \
+		-e android.intent.extra.PROFILE_FILE /data/data/com.example.leakyapp/files/profile.txt
