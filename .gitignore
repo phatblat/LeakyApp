@@ -1,5 +1,6 @@
 *.heapprofd
 *.iml
+*.pftrace
 .DS_Store
 .cxx
 .externalNativeBuild
