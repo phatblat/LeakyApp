@@ -1,6 +1,7 @@
 #include <jni.h>
 #include <cstdlib>
 #include <cstring>
+#include <time.h>
 #include <android/trace.h>
 
 // Global pointer to leaked memory - this will cause native memory leak
@@ -22,6 +23,13 @@ extern "C" {
             // Fill with some data to make it actually use memory
             memset(leaked_memory, 0x42, allocation_size);
         }
+
+        // Add a 0.25 second delay before returning
+        // This gives the system time to process the allocation
+        struct timespec ts;
+        ts.tv_sec = 0;
+        ts.tv_nsec = 250000000; // 250 milliseconds = 0.25 seconds
+        nanosleep(&ts, NULL);
 
         // Note: We don't free this memory to create the leak
         // This simulates a native memory leak that will grow over time

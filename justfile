@@ -19,12 +19,6 @@ run:
 	@echo "Running LeakyApp..."
 	adb shell am start -a android.intent.action.MAIN -n com.example.leakyapp/com.example.leakyapp.MainActivity
 
-# Build, install, and run the app
-install-and-run:
-	@echo "Building, installing, and running LeakyApp..."
-	./gradlew installDebug
-	adb shell am start -a android.intent.action.MAIN -n com.example.leakyapp/com.example.leakyapp.MainActivity
-
 # Clean build
 clean:
 	@echo "Cleaning LeakyApp..."
@@ -35,18 +29,13 @@ devices:
 	@echo "Connected devices:"
 	adb devices -l
 
-# Starts the adb service
-adb-start:
-    adb start-server
-
-# Stops the adb service
-adb-stop:
-    adb kill-server
-
-# Restarts the adb service
-adb-reset: adb-stop adb-start
-
 # View logs for the app
 logs:
 	@echo "Viewing app logs..."
 	adb logcat | grep -i "leakyapp"
+
+perfetto:
+    @echo "Starting Perfetto..."
+    cat config.pbtx | adb shell perfetto -c - --txt -o /data/misc/perfetto-traces/trace.pftrace
+    @timestamp=$(date -u +"%Y-%m-%d_%H%M%S"); \
+    adb pull /data/misc/perfetto-traces/trace.pftrace ./trace_$timestamp.pftrace
